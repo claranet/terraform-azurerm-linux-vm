@@ -1,3 +1,27 @@
+## 9.1.0 (2026-12-08)
+
+### Features
+
+* **network:** ✨ add optional IPv6 IP configuration on the NIC e105a24
+
+### Continuous Integration
+
+* **release:** drop semantic-release-slack-bot, the receiver posts releases a0db426
+
+### Miscellaneous Chores
+
+* **deps:** ⬆️ update tools 🔗 8397151
+* **deps:** update dependency opentofu to v1.13.0 6b95981
+* **deps:** update dependency opentofu to v1.13.1 cc21949
+* **deps:** update dependency opentofu to v1.13.10 f22366a
+* **deps:** update dependency opentofu to v1.13.11 3f045d3
+* **deps:** update dependency opentofu to v1.13.2 52ba2d1
+* **deps:** update dependency opentofu to v1.13.9 0b95817
+* **deps:** update dependency terraform-docs to v0.25.1 f4916b8
+* **deps:** update dependency tflint to v0.65.0 a28a28e
+* **deps:** update dependency tflint to v0.66.0 7d8e167
+* **deps:** update pre-commit hook crate-ci/committed to v1.1.12 b2f45ba
+
 ## 9.0.0 (2026-08-25)
 
 ### ⚠ BREAKING CHANGES
