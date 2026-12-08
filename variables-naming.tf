@@ -42,6 +42,12 @@ variable "ip_configuration_custom_name" {
   default     = null
 }
 
+variable "ipv6_configuration_custom_name" {
+  description = "Custom name for the IPv6 IP config of the NIC. Generated if not set."
+  type        = string
+  default     = null
+}
+
 variable "os_disk_custom_name" {
   description = "Custom name for OS disk. Generated if not set."
   type        = string

@@ -44,6 +44,11 @@ output "private_ip_address" {
   value       = azurerm_network_interface.main.private_ip_address
 }
 
+output "private_ipv6_address" {
+  description = "Private IPv6 address of the Virtual Machine, `null` if `private_ipv6` is not set."
+  value       = one([for config in azurerm_network_interface.main.ip_configuration : config.private_ip_address if config.private_ip_address_version == "IPv6"])
+}
+
 output "nic_name" {
   description = "Name of the Network Interface Configuration attached to the Virtual Machine."
   value       = azurerm_network_interface.main.name

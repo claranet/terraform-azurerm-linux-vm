@@ -204,6 +204,7 @@ module "vm" {
 | extra\_tags | Extra tags to set on each created resource. | `map(string)` | `{}` | no |
 | identity | Map with identity block informations as described [here](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine#identity). | <pre>object({<br/>    type         = string<br/>    identity_ids = list(string)<br/>  })</pre> | <pre>{<br/>  "identity_ids": [],<br/>  "type": "SystemAssigned"<br/>}</pre> | no |
 | ip\_configuration\_custom\_name | Custom name for the IP config of the NIC. Generated if not set. | `string` | `null` | no |
+| ipv6\_configuration\_custom\_name | Custom name for the IPv6 IP config of the NIC. Generated if not set. | `string` | `null` | no |
 | key\_vault | Key Vault configuration for Virtual Machine identity access. Set to `null` to disable Key Vault integration. Set `scopes` to assign the `Key Vault Secrets User` role to additional resource scopes. | <pre>object({<br/>    id                         = string<br/>    rbac_authorization_enabled = optional(bool, true)<br/>    scopes                     = optional(map(string), {})<br/>  })</pre> | `null` | no |
 | load\_balancer\_attachment | ID of the Load Balancer Backend Pool to attach the Virtual Machine to. | <pre>object({<br/>    id = string<br/>  })</pre> | `null` | no |
 | location | Azure location. | `string` | n/a | yes |
@@ -224,6 +225,7 @@ module "vm" {
 | os\_disk\_tagging\_enabled | Should OS disk tagging be enabled? Defaults to `true`. | `bool` | `true` | no |
 | patch\_mode | Specifies the mode of in-guest patching to this Linux Virtual Machine. Possible values are `AutomaticByPlatform` and `ImageDefault`. [Compatibility list is available here](https://learn.microsoft.com/en-us/azure/virtual-machines/automatic-vm-guest-patching#supported-os-images). | `string` | `"AutomaticByPlatform"` | no |
 | patching\_reboot\_setting | Specifies the reboot setting for platform scheduled patching. Possible values are `Always`, `IfRequired` and `Never`. | `string` | `"IfRequired"` | no |
+| private\_ipv6 | Private IPv6 address of a secondary IPv6 IP configuration on the Network Interface: `null` adds no IPv6, `dynamic` lets Azure allocate the address, an IPv6 address sets it static. The Subnet must have an IPv6 address prefix. | `string` | `null` | no |
 | public\_ip\_custom\_name | Custom name for Public IP. Generated if not set. | `string` | `null` | no |
 | public\_ip\_enabled | Should a Public IP be attached to the Virtual Machine? | `bool` | `false` | no |
 | public\_ip\_extra\_tags | Extra tags to set on the public IP resource. | `map(string)` | `{}` | no |
@@ -266,6 +268,7 @@ module "vm" {
 | nic\_ip\_configuration\_name | Name of the IP Configuration for the Network Interface Configuration attached to the Virtual Machine. |
 | nic\_name | Name of the Network Interface Configuration attached to the Virtual Machine. |
 | private\_ip\_address | Private IP address of the Virtual Machine. |
+| private\_ipv6\_address | Private IPv6 address of the Virtual Machine, `null` if `private_ipv6` is not set. |
 | public\_domain\_name\_label | Public DNS of the Virtual Machine. |
 | public\_ip\_address | Public IP address of the Virtual Machine. |
 | resource | Linux Virtual Machine  resource object. |

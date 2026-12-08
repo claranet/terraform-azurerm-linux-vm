@@ -40,6 +40,22 @@ resource "azurerm_network_interface" "main" {
     private_ip_address_allocation = var.static_private_ip == null ? "Dynamic" : "Static"
     private_ip_address            = var.static_private_ip
     public_ip_address_id          = one(local.public_ip[*].id)
+    primary                       = true
+  }
+
+  # An IPv6 IP configuration can't be primary, Azure requires an IPv4 primary IP configuration
+  # A static address is sent in canonical form (lowercase, compressed zeros), as Azure returns it:
+  # no perpetual diff when it is written `FD00:0::10`
+  dynamic "ip_configuration" {
+    for_each = var.private_ipv6 == null ? [] : [var.private_ipv6]
+    content {
+      name                          = local.ipv6_configuration_name
+      subnet_id                     = var.subnet.id
+      private_ip_address_version    = "IPv6"
+      private_ip_address_allocation = lower(ip_configuration.value) == "dynamic" ? "Dynamic" : "Static"
+      private_ip_address            = lower(ip_configuration.value) == "dynamic" ? null : cidrhost("${ip_configuration.value}/128", 0)
+      primary                       = false
+    }
   }
 
   dns_servers = var.dns_servers
