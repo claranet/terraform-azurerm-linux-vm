@@ -50,6 +50,19 @@ variable "static_private_ip" {
   default     = null
 }
 
+variable "private_ipv6" {
+  description = "Private IPv6 address of a secondary IPv6 IP configuration on the Network Interface: `null` adds no IPv6, `dynamic` lets Azure allocate the address, an IPv6 address sets it static. The Subnet must have an IPv6 address prefix."
+  type        = string
+  default     = null
+
+  validation {
+    # The canonical form of an IPv4-mapped address (`::ffff:10.0.0.1`) is IPv4, without `:`
+    # `lower(null)` fails: the conditional keeps null out of it, whether or not `||` short-circuits
+    condition     = var.private_ipv6 == null ? true : lower(var.private_ipv6) == "dynamic" || can(regex(":", cidrhost("${var.private_ipv6}/128", 0)))
+    error_message = "`var.private_ipv6` must be `null`, `dynamic` or an IPv6 address."
+  }
+}
+
 variable "dns_servers" {
   description = "A list of IP Addresses defining the DNS Servers which should be used for this Network Interface."
   type        = list(string)
